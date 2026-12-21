@@ -1,0 +1,19 @@
+BEGIN
+DROP VIEW
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:3: NOTICE:  view "room_booking_report" does not exist, skipping
+DROP TABLE
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "booking_tags" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "booking_notes" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "tags" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "bookings" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "rooms" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "user_profiles" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/01_schema.sql:4: NOTICE:  table "users" does not exist, skipping
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COMMIT

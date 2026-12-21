@@ -1,0 +1,19 @@
+psql:03_integrity.sql:42: NOTICE:  OK CHECK: new row for relation "rooms" violates check constraint "rooms_capacity_check"
+psql:03_integrity.sql:42: NOTICE:  OK период: new row for relation "bookings" violates check constraint "bookings_period"
+psql:03_integrity.sql:42: NOTICE:  OK NOT NULL: null value in column "title" of relation "bookings" violates not-null constraint
+psql:03_integrity.sql:42: NOTICE:  OK UNIQUE: duplicate key value violates unique constraint "users_email_key"
+psql:03_integrity.sql:42: NOTICE:  OK FK: insert or update on table "bookings" violates foreign key constraint "bookings_room_id_fkey"
+psql:03_integrity.sql:42: NOTICE:  OK 1:1: duplicate key value violates unique constraint "user_profiles_pkey"
+psql:03_integrity.sql:42: NOTICE:  OK N:M: duplicate key value violates unique constraint "booking_tags_pkey"
+psql:03_integrity.sql:42: NOTICE:  OK RESTRICT помещения: update or delete on table "rooms" violates foreign key constraint "bookings_room_id_fkey" on table "bookings"
+psql:03_integrity.sql:42: NOTICE:  OK RESTRICT пользователя: update or delete on table "users" violates foreign key constraint "bookings_user_id_fkey" on table "bookings"
+DO
+BEGIN
+DELETE 1
+DO
+psql:03_integrity.sql:52: NOTICE:  OK CASCADE профиля и SET NULL автора
+DELETE 1
+DELETE 1
+DO
+psql:03_integrity.sql:61: NOTICE:  OK CASCADE заметок и связей с тегами
+ROLLBACK

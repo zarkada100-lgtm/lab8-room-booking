@@ -1,0 +1,161 @@
+DROP INDEX
+Q1 BEFORE
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/06_optimization.sql:2: NOTICE:  index "idx_bookings_room_start" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/06_optimization.sql:2: NOTICE:  index "idx_bookings_status_start" does not exist, skipping
+psql:C:/Users/User/.codex/.chatgpt-projects/g-p-6b0be1aa03dc81918de0b7d18b1a0dc6/lab8_�����/sql/06_optimization.sql:2: NOTICE:  index "idx_bookings_user_start" does not exist, skipping
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2407.93..2410.25 rows=930 width=55) (actual time=5.745..5.768 rows=1002 loops=1)
+   Sort Key: starts_at, id
+   Sort Method: quicksort  Memory: 103kB
+   Buffers: shared hit=1118
+   ->  Seq Scan on bookings  (cost=0.00..2362.07 rows=930 width=55) (actual time=0.008..5.635 rows=1002 loops=1)
+         Filter: (room_id = 3)
+         Rows Removed by Filter: 99004
+         Buffers: shared hit=1112
+ Planning:
+   Buffers: shared hit=90
+ Planning Time: 0.272 ms
+ Execution Time: 5.806 ms
+(12 rows)
+
+Q2 BEFORE
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2408.10..2410.43 rows=933 width=55) (actual time=7.241..7.261 rows=1031 loops=1)
+   Sort Key: starts_at, id
+   Sort Method: quicksort  Memory: 137kB
+   Buffers: shared hit=1112
+   ->  Seq Scan on bookings  (cost=0.00..2362.07 rows=933 width=55) (actual time=0.005..7.145 rows=1031 loops=1)
+         Filter: ((status)::text = 'cancelled'::text)
+         Rows Removed by Filter: 98975
+         Buffers: shared hit=1112
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.062 ms
+ Execution Time: 7.304 ms
+(12 rows)
+
+Q3 BEFORE
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2470.49..2475.44 rows=1980 width=55) (actual time=4.417..4.458 rows=2000 loops=1)
+   Sort Key: starts_at, id
+   Sort Method: quicksort  Memory: 205kB
+   Buffers: shared hit=1112
+   ->  Seq Scan on bookings  (cost=0.00..2362.07 rows=1980 width=55) (actual time=0.005..4.246 rows=2000 loops=1)
+         Filter: (user_id = 3)
+         Rows Removed by Filter: 98006
+         Buffers: shared hit=1112
+ Planning Time: 0.034 ms
+ Execution Time: 4.519 ms
+(10 rows)
+
+Q4 BEFORE
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..2112.06 rows=100006 width=55) (actual time=0.003..3.866 rows=100006 loops=1)
+   Buffers: shared hit=1112
+ Planning Time: 0.025 ms
+ Execution Time: 5.717 ms
+(4 rows)
+
+Q5 BEFORE
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..2362.07 rows=79268 width=55) (actual time=0.005..8.045 rows=79179 loops=1)
+   Filter: ((status)::text = 'confirmed'::text)
+   Rows Removed by Filter: 20827
+   Buffers: shared hit=1112
+ Planning Time: 0.038 ms
+ Execution Time: 9.510 ms
+(6 rows)
+
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+Q1 AFTER
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1240.31..1242.96 rows=1060 width=55) (actual time=0.854..0.875 rows=1002 loops=1)
+   Sort Key: starts_at, id
+   Sort Method: quicksort  Memory: 103kB
+   Buffers: shared hit=1001 read=8
+   ->  Bitmap Heap Scan on bookings  (cost=32.63..1187.05 rows=1060 width=55) (actual time=0.321..0.785 rows=1002 loops=1)
+         Recheck Cond: (room_id = 3)
+         Heap Blocks: exact=1001
+         Buffers: shared hit=1001 read=8
+         ->  Bitmap Index Scan on idx_bookings_room_start  (cost=0.00..32.37 rows=1060 width=0) (actual time=0.225..0.225 rows=1002 loops=1)
+               Index Cond: (room_id = 3)
+               Buffers: shared read=8
+ Planning:
+   Buffers: shared hit=25 read=3
+ Planning Time: 0.214 ms
+ Execution Time: 0.932 ms
+(15 rows)
+
+Q2 AFTER
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1227.61..1230.14 rows=1013 width=55) (actual time=0.978..1.000 rows=1031 loops=1)
+   Sort Key: starts_at, id
+   Sort Method: quicksort  Memory: 137kB
+   Buffers: shared hit=1031 read=9
+   ->  Bitmap Heap Scan on bookings  (cost=32.27..1177.03 rows=1013 width=55) (actual time=0.282..0.900 rows=1031 loops=1)
+         Recheck Cond: ((status)::text = 'cancelled'::text)
+         Heap Blocks: exact=1031
+         Buffers: shared hit=1031 read=9
+         ->  Bitmap Index Scan on idx_bookings_status_start  (cost=0.00..32.02 rows=1013 width=0) (actual time=0.190..0.191 rows=1031 loops=1)
+               Index Cond: ((status)::text = 'cancelled'::text)
+               Buffers: shared read=9
+ Planning Time: 0.052 ms
+ Execution Time: 1.052 ms
+(13 rows)
+
+Q3 AFTER
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1330.10..1335.31 rows=2083 width=55) (actual time=0.918..0.959 rows=2000 loops=1)
+   Sort Key: starts_at, id
+   Sort Method: quicksort  Memory: 205kB
+   Buffers: shared hit=1112 read=13
+   ->  Bitmap Heap Scan on bookings  (cost=60.56..1215.28 rows=2083 width=55) (actual time=0.301..0.776 rows=2000 loops=1)
+         Recheck Cond: (user_id = 3)
+         Heap Blocks: exact=1112
+         Buffers: shared hit=1112 read=13
+         ->  Bitmap Index Scan on idx_bookings_user_start  (cost=0.00..60.04 rows=2083 width=0) (actual time=0.198..0.198 rows=2000 loops=1)
+               Index Cond: (user_id = 3)
+               Buffers: shared read=13
+ Planning Time: 0.046 ms
+ Execution Time: 1.042 ms
+(13 rows)
+
+Q4 AFTER
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..2112.06 rows=100006 width=55) (actual time=0.004..3.750 rows=100006 loops=1)
+   Buffers: shared hit=1112
+ Planning Time: 0.025 ms
+ Execution Time: 5.544 ms
+(4 rows)
+
+Q5 AFTER
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Seq Scan on bookings  (cost=0.00..2362.07 rows=79165 width=55) (actual time=0.005..8.062 rows=79179 loops=1)
+   Filter: ((status)::text = 'confirmed'::text)
+   Rows Removed by Filter: 20827
+   Buffers: shared hit=1112
+ Planning Time: 0.039 ms
+ Execution Time: 9.520 ms
+(6 rows)
+
+         indexname         |  size   
+---------------------------+---------
+ bookings_pkey             | 2208 kB
+ idx_bookings_room_start   | 3984 kB
+ idx_bookings_status_start | 4696 kB
+ idx_bookings_user_start   | 3984 kB
+(4 rows)
+

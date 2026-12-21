@@ -1,0 +1,53 @@
+@startuml
+hide circle
+skinparam linetype ortho
+title Система бронирования помещений
+entity users {
+  id : integer <<PK>>
+  name : varchar(120)
+  email : varchar(254) <<UQ>>
+  role : varchar(20)
+}
+entity user_profiles {
+  user_id : integer <<PK, FK>>
+  department : varchar(100)
+  phone : varchar(30)
+}
+entity rooms {
+  id : integer <<PK>>
+  name : varchar(120) <<UQ>>
+  description : text
+  capacity : integer
+  floor : smallint
+}
+entity bookings {
+  id : integer <<PK>>
+  room_id : integer <<FK>>
+  user_id : integer <<FK>>
+  title : varchar(120)
+  starts_at : timestamp
+  ends_at : timestamp
+  status : varchar(12)
+}
+entity booking_notes {
+  id : integer <<PK>>
+  booking_id : integer <<FK>>
+  author_id : integer <<FK>>
+  body : text
+}
+entity tags {
+  id : integer <<PK>>
+  name : varchar(60) <<UQ>>
+}
+entity booking_tags {
+  booking_id : integer <<PK, FK>>
+  tag_id : integer <<PK, FK>>
+}
+users ||--o| user_profiles
+users |o--o{ bookings
+rooms ||--o{ bookings
+bookings ||--o{ booking_notes
+users |o--o{ booking_notes
+bookings ||--o{ booking_tags
+tags ||--o{ booking_tags
+@enduml

@@ -1,0 +1,10 @@
+BEGIN
+DELETE 0
+INSERT 0 100000
+COMMIT
+ANALYZE
+ bookings_total 
+----------------
+         100006
+(1 row)
+
